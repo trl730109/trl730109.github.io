@@ -29,7 +29,7 @@
 
     <div class="pub-authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</div>
 
-    {% if pub.note %}<div class="pub-note">{{ pub.note }}</div>{% endif %}
+    {% if pub.note %}{% unless include.show_note == false %}<div class="pub-note">{{ pub.note }}</div>{% endunless %}{% endif %}
 
     {% if pub.links and pub.links.size > 0 %}
       <div class="pub-links">
