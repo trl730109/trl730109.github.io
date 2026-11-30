@@ -10,5 +10,5 @@ teaser: "/images/pubs/brace.png"
 teaser_alt: "Overview of latent multi-hop composition, knowledge-injection rewrites, BRACE, and explicit elicitation"
 selected: true
 links:
-  - { label: "openreview", url: "https://openreview.net/forum?id=dPo7MFIbmu" }
+  - { label: "CL4FMAgents @ NeurIPS 2026", url: "https://openreview.net/forum?id=dPo7MFIbmu" }
 ---

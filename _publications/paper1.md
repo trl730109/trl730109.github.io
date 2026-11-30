@@ -10,5 +10,5 @@ teaser: "/images/pubs/icpp-overview.png"
 teaser_alt: "Per-round timeline: adaptive bandwidth-aware compression saves communication time over uniform compression"
 selected: true
 links:
-  - { label: "arxiv", url: "https://arxiv.org/abs/2408.14736" }
+  - { label: "ICPP 2024", url: "https://doi.org/10.1145/3673038.3673142" }
 ---

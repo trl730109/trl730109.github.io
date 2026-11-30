@@ -11,5 +11,5 @@ teaser_alt: "DreamDDP system overview: profiler-driven schedule pipeline with la
 note: "* equal contribution"
 selected: true
 links:
-  - { label: "arxiv", url: "https://arxiv.org/abs/2502.11058" }
+  - { label: "MLSys 2026", url: "https://proceedings.mlsys.org/paper_files/paper/2026/hash/f5c530d3f287c43dccfca298698e9254-Abstract-Conference.html" }
 ---

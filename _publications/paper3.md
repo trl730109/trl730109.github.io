@@ -11,5 +11,5 @@ teaser_alt: "Ghost in the Cloud overview: trigger-based jailbreak injection, two
 note: "* equal contribution"
 selected: true
 links:
-  - { label: "openreview", url: "https://openreview.net/forum?id=FwnmQnVc7g" }
+  - { label: "ICLR 2026", url: "https://openreview.net/forum?id=FwnmQnVc7g" }
 ---

@@ -11,5 +11,5 @@ teaser_alt: "Silent data-corruption errors causing gradient-aggregation errors a
 note: "* equal contribution"
 selected: false
 links:
-  - { label: "paper", url: "https://proceedings.mlr.press/v306/tang26g.html" }
+  - { label: "ICML 2026", url: "https://proceedings.mlr.press/v306/tang26g.html" }
 ---

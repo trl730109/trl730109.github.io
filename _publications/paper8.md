@@ -11,5 +11,5 @@ teaser_alt: "Overview of BiasTrojan: context-aware and contrastive bias injectio
 note: "* equal contribution; † corresponding authors"
 selected: true
 links:
-  - { label: "openreview", url: "https://openreview.net/forum?id=k8KvasBchQ" }
+  - { label: "NeurIPS 2026", url: "https://openreview.net/forum?id=k8KvasBchQ" }
 ---

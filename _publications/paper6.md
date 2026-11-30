@@ -11,5 +11,5 @@ teaser_alt: "Overview of the data-synthesis pipeline with quality calibration an
 note: "* equal contribution; † corresponding authors"
 selected: true
 links:
-  - { label: "arxiv", url: "https://arxiv.org/abs/2603.17417" }
+  - { label: "NeurIPS 2026 E&D", url: "https://openreview.net/forum?id=7MpLcC0zEL" }
 ---

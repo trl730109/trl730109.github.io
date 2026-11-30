@@ -9,5 +9,5 @@ teaser: "/images/pubs/knowncontext.png"
 teaser_alt: "KnownContext overview: knowledge rewriting, atomic data rewriting, a rewriting taxonomy, and the evaluation protocol"
 selected: true
 links:
-  - { label: "openreview", url: "https://openreview.net/forum?id=sR4CtR5X1T" }
+  - { label: "FoGen @ ICML 2026", url: "https://openreview.net/forum?id=sR4CtR5X1T" }
 ---
