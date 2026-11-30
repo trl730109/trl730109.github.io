@@ -3,6 +3,7 @@ title: "Is Your LLM-as-a-Recommender Agent Trustable? LLMs' Recommendation is Ea
 authors: "**Zichen Tang**\\*, Zirui Zhang\\*, Qian Wang, Zhenheng Tang†, Xiaowen Chu, Bo Li†"
 date: 2026-09-25
 year: 2026
+topic: "Trustworthy LLM & Safety"
 venue: "NeurIPS'26 Evaluations and Datasets Track (Poster)"
 status: "Accepted"
 teaser: "/images/pubs/selector-bias.png"

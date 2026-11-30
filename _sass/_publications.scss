@@ -138,18 +138,11 @@
   a { color: $c-link; }
 }
 
-// Publications full-list page — year headings
-.pub-year-group + .pub-year-group {
+// Publications full-list page — research topic headings
+.pub-topic-group + .pub-topic-group {
   margin-top: 1.5em;
 }
-.pub-year-heading {
-  font-family: $font-mono;
-  font-size: 14px;
-  letter-spacing: 0.05em;
-  color: $c-fg-muted;
-  text-transform: uppercase;
-  border: 0;
-  padding: 0;
+.pub-topic-heading {
   margin-top: 1.35em;
   margin-bottom: 0.2em;
 }

@@ -3,6 +3,7 @@ title: "Capturing and Mitigating Gradient Aggregation Errors for Fault-Tolerant 
 authors: "Z. Tang\\*, J. Huang\\*, **Zichen Tang**\\*, X. Kang, Y. Wang, P. Dong, S. Shi, X. Chu, B. Li"
 date: 2026-05-01
 year: 2026
+topic: "Distributed / Federated ML Systems"
 venue: "ICML'26"
 status: "Accepted"
 teaser: "/images/pubs/paft.png"

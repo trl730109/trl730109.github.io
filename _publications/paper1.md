@@ -3,6 +3,7 @@ title: "Bandwidth-Aware and Overlap-Weighted Compression for Communication-Effic
 authors: "**Zichen Tang**, J. Huang, R. Yan, Y. Wang, Z. Tang, S. Shi, A. C. Zhou, X. Chu"
 date: 2024-08-12
 year: 2024
+topic: "Distributed / Federated ML Systems"
 venue: "ICPP'24"
 status: "Published"
 teaser: "/images/pubs/icpp-overview.png"

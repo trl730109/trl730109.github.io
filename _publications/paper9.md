@@ -3,6 +3,7 @@ title: "Anchoring the Bridge Across Hops: Unlocking Latent Multi-Hop Reasoning u
 authors: "**Zichen Tang**, Zhenheng Tang, Yifan Hou, Hanwen Xing, Xinda Qi, Xiaowen Chu, Bo Li"
 date: 2026-10-01
 year: 2026
+topic: "Data-centric LLM Training"
 venue: "CL4FMAgents @ NeurIPS'26 Workshop"
 status: "Accepted"
 teaser: "/images/pubs/brace.png"

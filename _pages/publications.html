@@ -2,22 +2,24 @@
 permalink: /publications/
 layout: page
 title: "Publications"
-subtitle: "Listed reverse-chronologically. * denotes equal contribution; † denotes corresponding authors."
+subtitle: "Grouped by research topic; newest first within each topic. * denotes equal contribution; † denotes corresponding authors."
+topics:
+  - "Distributed / Federated ML Systems"
+  - "Trustworthy LLM & Safety"
+  - "Data-centric LLM Training"
 ---
 
 {% assign all = site.publications | sort: "date" | reverse %}
-{% assign years = all | map: "year" | uniq %}
-
-{% for year in years %}
-  <div class="pub-year-group">
-    <h3 class="pub-year-heading">{{ year }}</h3>
+{% for topic in page.topics %}
+  <section class="pub-topic-group">
+    <h2 class="pub-topic-heading">{{ topic | escape }}</h2>
     <ol class="pub-list">
-      {% assign year_pubs = all | where: "year", year | sort: "date" | reverse %}
-      {% for pub in year_pubs %}
+      {% assign topic_pubs = all | where: "topic", topic %}
+      {% for pub in topic_pubs %}
         {% include publication-item.html pub=pub %}
       {% endfor %}
     </ol>
-  </div>
+  </section>
 {% endfor %}
 
 <p class="pub-scholar-link">

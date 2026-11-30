@@ -22,6 +22,7 @@ Then open <http://127.0.0.1:4080/>.
 - **Publications** — one Markdown file per paper under `_publications/`. Front-matter fields:
   - `title`, `authors` (use `**Zichen Tang**` to bold your own name),
     `year`, `date` (ISO), `venue`, `status`,
+    `topic` (one of the topics listed in `_pages/publications.html`),
     `selected: true` to surface on the home page,
     optional `note` and `links: [{label, url}, …]`.
 - **Teaching** — one Markdown file per role under `_teaching/`.

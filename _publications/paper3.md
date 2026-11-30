@@ -3,6 +3,7 @@ title: "Ghost in the Cloud: Your Geo-Distributed Large Language Models Training 
 authors: "**Zichen Tang**\\*, Z. Tang\\*, G. Pan, B. Liu, X. He, K. Lai, X. Chu, B. Li"
 date: 2026-01-22
 year: 2026
+topic: "Trustworthy LLM & Safety"
 venue: "ICLR'26"
 status: "Accepted"
 teaser: "/images/pubs/cloudghost.png"
