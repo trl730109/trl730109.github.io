@@ -1,12 +1,14 @@
 {% comment %}
   Renders one publication entry given a `pub` parameter.
+  Pass show_teaser=false for a text-only entry.
   Front-matter fields recognized on a publication file:
     title, authors (markdown — bold your own name with **…**), venue, year,
     status, note, teaser (path under /images/pubs/…), teaser_alt,
     links (list of {label, url})
 {% endcomment %}
 {% assign primary = pub.links | first %}
-<li class="pub-item">
+<li class="pub-item{% if include.show_teaser == false %} pub-item--text{% endif %}">
+  {% unless include.show_teaser == false %}
   <div class="pub-thumb{% unless pub.teaser %} pub-thumb--empty{% endunless %}">
     {% if pub.teaser %}
       {% if primary %}<a href="{{ primary.url }}" aria-label="{{ pub.title }}">{% endif %}
@@ -16,6 +18,7 @@
       <span class="pub-thumb-fallback">{{ pub.venue }}</span>
     {% endif %}
   </div>
+  {% endunless %}
 
   <div class="pub-content">
     <div class="pub-eyebrow">

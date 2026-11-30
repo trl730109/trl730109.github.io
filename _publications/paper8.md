@@ -10,5 +10,6 @@ teaser: "/images/pubs/biastrojan.png"
 teaser_alt: "Overview of BiasTrojan: context-aware and contrastive bias injection with counterfeited reasoning, evaluation, and deployment attacks"
 note: "* equal contribution; † corresponding authors"
 selected: true
-links: []
+links:
+  - { label: "openreview", url: "https://openreview.net/forum?id=k8KvasBchQ" }
 ---

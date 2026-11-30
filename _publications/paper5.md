@@ -10,5 +10,6 @@ teaser: "/images/pubs/paft.png"
 teaser_alt: "Silent data-corruption errors causing gradient-aggregation errors across machines"
 note: "* equal contribution"
 selected: false
-links: []   # TODO: add openreview/arxiv link when public
+links:
+  - { label: "paper", url: "https://proceedings.mlr.press/v306/tang26g.html" }
 ---

@@ -15,6 +15,8 @@
   + .pub-item { border-top: 1px dashed $c-rule; }
 }
 
+.pub-item--text { display: block; }
+
 // Teaser card — fixed footprint so every row aligns into a tidy gallery.
 .pub-thumb {
   width: 250px;

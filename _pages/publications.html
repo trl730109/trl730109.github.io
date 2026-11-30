@@ -16,7 +16,7 @@ topics:
     <ol class="pub-list">
       {% assign topic_pubs = all | where: "topic", topic %}
       {% for pub in topic_pubs %}
-        {% include publication-item.html pub=pub %}
+        {% include publication-item.html pub=pub show_teaser=false %}
       {% endfor %}
     </ol>
   </section>
