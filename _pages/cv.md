@@ -44,6 +44,18 @@ subtitle: "A condensed view; full PDF below."
 </section>
 
 <section class="cv-section">
+<h2>Internship</h2>
+
+<div class="cv-entry">
+  <div class="cv-date">2026.07 – Present</div>
+  <div class="cv-body">
+    <div class="cv-title">Research Intern, Tencent</div>
+    <div class="cv-meta">Research focus: Agent Memory</div>
+  </div>
+</div>
+</section>
+
+<section class="cv-section">
 <h2>Teaching</h2>
 
 <div class="cv-entry">
