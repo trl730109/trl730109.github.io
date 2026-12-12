@@ -1,52 +1,55 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% assign page_title = page.title | strip %}
-  {% if page_title != "" %}
-    <title>{{ page_title }} · {{ site.title }}</title>
-  {% else %}
-    <title>{{ site.title }} · {{ site.tagline }}</title>
+  {% capture title %}{{ site.title }} ({{ site.author.name_zh }}) | {{ site.tagline }}{% endcapture %}
+  {% if page.title and page.title != "" %}
+    {% capture title %}{{ page.title }} | {{ site.title }}, HKUST{% endcapture %}
   {% endif %}
-  <meta name="description" content="{{ page.description | default: site.description }}">
-  <meta name="author" content="{{ site.author.name }}">
-
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" type="image/x-icon" href="{{ '/images/favicon.ico' | relative_url }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.title | default: site.title }}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-
+  <title>{{ title | escape }}</title>
+  {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
   {% feed_meta %}
   {% seo title=false %}
-
-  {%- comment -%} Person schema — the strongest signal for "search my name" queries. {%- endcomment -%}
+  <meta property="og:image" content="{{ '/images/avatar.png' | absolute_url }}">
+  <meta property="og:image:alt" content="{{ site.author.name | escape }}">
+  <meta name="twitter:image" content="{{ '/images/avatar.png' | absolute_url }}">
+  {% if page.url == '/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "{{ site.author.name }}",
-    "url": "{{ site.url }}{{ site.baseurl }}/",
-    "image": "{{ site.url }}{{ site.baseurl }}/images/avatar.png",
-    "jobTitle": "PhD Student in Computer Science and Engineering",
-    "worksFor": {
-      "@type": "CollegeOrUniversity",
-      "name": "Hong Kong University of Science and Technology",
-      "url": "https://hkust.edu.hk/"
-    },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology (Guangzhou)" },
-      { "@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology" }
-    ],
-    "sameAs": [
-      "{{ site.author.googlescholar }}",
-      "https://github.com/{{ site.author.github }}"
-    ]
+    "@type": "ProfilePage",
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "{{ '/' | absolute_url }}#person",
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "image": {{ '/images/avatar.png' | absolute_url | jsonify }},
+      "alternateName": {{ site.author.name_zh | jsonify }},
+      "jobTitle": "PhD Student in Computer Science and Engineering",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": {{ site.author.affiliation | jsonify }},
+        "alternateName": "HKUST",
+        "url": "https://hkust.edu.hk/"
+      },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology (Guangzhou)" },
+        { "@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology" }
+      ],
+      "knowsAbout": {{ site.author.research_interests | jsonify }},
+      "sameAs": [{{ site.author.googlescholar | jsonify }}, "https://github.com/{{ site.author.github }}"]
+    }
   }
   </script>
+  {% endif %}
+  <link rel="icon" href="{{ '/images/zt.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" as="font" href="{{ '/assets/fonts/outfit-latin.woff2' | relative_url }}" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const theme = localStorage.getItem('zt-theme');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
 </head>

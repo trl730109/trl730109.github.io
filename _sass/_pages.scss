@@ -1,11 +1,8 @@
+@use "tokens" as *;
+
 // ──── Generic page (CV, Publications, Teaching) ─────────────────────────────
 .page-header {
   margin-bottom: 1.1em;
-  h1 {
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
 }
 .page-subtitle {
   color: $c-fg-muted;
@@ -15,7 +12,7 @@
 
 // CV-like definition layout
 .cv-section { margin-top: 1.4em; }
-.cv-section h2 { margin-top: 0.4em; padding-top: 1em; }
+.cv-section h2 { font-size: 23px; margin-bottom: 6px; }
 
 .cv-entry {
   display: grid;
@@ -23,7 +20,7 @@
   gap: 0 18px;
   padding: 0.6em 0;
   align-items: baseline;
-  border-bottom: 1px dashed $c-rule;
+  border-bottom: 1px solid $c-rule;
   &:last-child { border-bottom: 0; }
 }
 .cv-date {
@@ -49,7 +46,7 @@
 .teach-list { margin: 0; padding: 0; list-style: none; }
 .teach-item {
   padding: 0.8em 0;
-  border-bottom: 1px dashed $c-rule;
+  border-bottom: 1px solid $c-rule;
   &:last-child { border-bottom: 0; }
 }
 .teach-title { font-weight: 600; font-size: 16px; }

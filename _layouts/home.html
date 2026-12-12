@@ -2,39 +2,33 @@
 layout: default
 ---
 <article class="home">
-  <header class="home-header">
-    <h1 class="home-name">{{ site.author.name }}</h1>
-    <p class="home-role">{{ site.author.role }}<br>{{ site.author.affiliation }}</p>
+  <header class="intro">
+    <div class="profile">
+      <div class="portrait">
+        <img src="{{ '/images/avatar.png' | relative_url }}" alt="Zichen Tang" fetchpriority="high">
+        {% include contact.html %}
+      </div>
+      <a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </div>
+    <div class="bio">
+      <h1>{{ site.author.name }} <span lang="zh-Hans">{{ site.author.name_zh }}</span></h1>
+      {{ content }}
+    </div>
   </header>
 
-  <section class="home-bio">
-    {{ content }}
-  </section>
-
-  <section class="home-links">
-    <a href="mailto:{{ site.author.email }}">email</a> ·
-    <a href="{{ site.author.googlescholar }}">google scholar</a> ·
-    <a href="https://github.com/{{ site.author.github }}">github</a> ·
-    <a href="{{ site.author.cv_pdf | relative_url }}">cv (pdf)</a>
-  </section>
-
-  {% if site.author.research_interests and site.author.research_interests.size > 0 %}
-  <section class="home-section">
-    <h2>Research</h2>
-    <p class="home-interests">
-      {% for kw in site.author.research_interests %}{{ kw }}{% unless forloop.last %} · {% endunless %}{% endfor %}
-    </p>
-  </section>
-  {% endif %}
-
-  {% if site.data.news and site.data.news.size > 0 %}
-  <section class="home-section">
-    <h2>News</h2>
-    <ul class="news-list">
+  {% if site.data.news.size > 0 %}
+  <section class="news">
+    <div class="section-title">
+      <h2>News</h2>
+      {% if site.data.news.size > 5 %}
+      <button hidden class="link" aria-controls="updates" aria-expanded="false">All news</button>
+      {% endif %}
+    </div>
+    <ul class="news-list" id="updates">
       {% for item in site.data.news %}
       <li>
-        <span class="news-date">{{ item.date }}</span>
-        <span class="news-body">{{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+        <time datetime="{{ item.date }}">{{ item.date | append: '-01' | date: "%b %Y" }}</time>
+        <div>{{ item.content | markdownify }}</div>
       </li>
       {% endfor %}
     </ul>
@@ -43,14 +37,24 @@ layout: default
 
   {% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
   {% if selected.size > 0 %}
-  <section class="home-section">
-    <h2>Selected Publications</h2>
+  <section id="research">
+    <div class="section-title">
+      <h2>Selected publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">All papers</a>
+    </div>
+    <p class="legend">* Equal contribution <span>† Corresponding author</span></p>
+    <div class="filters glass" role="group" aria-label="Filter selected publications by topic" hidden>
+      <button data-filter="all" aria-pressed="true">All <small>{{ selected.size }}</small></button>
+      {% assign topics = selected | group_by: "topic" %}
+      {% for topic in topics %}
+        <button data-filter="{{ topic.name | slugify }}" aria-pressed="false">{{ topic.name | replace: "Data-centric LLM Training", "LLM training" | replace: "Trustworthy LLM & Safety", "LLM safety" | replace: "Distributed / Federated ML Systems", "ML systems" | escape }} <small>{{ topic.size }}</small></button>
+      {% endfor %}
+    </div>
     <ol class="pub-list">
       {% for pub in selected %}
-        {% include publication-item.html pub=pub %}
+        {% include publication-item.html pub=pub show_note=false %}
       {% endfor %}
     </ol>
-    <p class="pub-more"><a href="{{ '/publications/' | relative_url }}">→ full publication list</a></p>
   </section>
   {% endif %}
 </article>

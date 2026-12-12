@@ -38,12 +38,14 @@ _layouts/
   home.html      landing page with name banner / news / selected pubs
 _includes/
   head.html      meta + stylesheet link
-  footer.html    text-nav footer
+  footer.html    copyright and build date
+  contact.html   portrait links
   publication-item.html
 _sass/
   _tokens.scss   colors, type, layout sizes
   _reset.scss
   _base.scss     typography
+  _header.scss   navigation and theme switch
   _home.scss
   _publications.scss
   _pages.scss
@@ -54,4 +56,8 @@ assets/css/style.scss   entry point
 
 ## Deployment
 
-The repo is configured for plain Jekyll 4 (not the legacy `github-pages` gem). For GitHub Pages we need a GitHub Actions workflow that runs `jekyll build` and publishes `_site/` — to be added when the redesign is merged to `master`.
+Pushing to `master` triggers the GitHub Pages workflow in `.github/workflows/`.
+The default domain is set in `_config.yml`. Update it when moving to a custom domain.
+For Google Search Console, uncomment `google_site_verification` and set the HTML tag's content value. Jekyll SEO Tag renders the verification meta tag. The sitemap is generated at `/sitemap.xml`.
+
+The locally served Outfit variable font comes from Fontsource and is licensed under the SIL Open Font License in `assets/fonts/OFL.txt`.

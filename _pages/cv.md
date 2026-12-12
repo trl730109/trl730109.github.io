@@ -2,7 +2,7 @@
 permalink: /cv/
 layout: page
 title: "CV"
-subtitle: "A condensed view; full PDF below."
+description: "Zichen Tang’s CV, including doctoral research at HKUST, agent memory research at Tencent, education, teaching and academic service."
 ---
 
 <p class="cv-download"><a href="{{ '/files/CV_TANG_Zichen.pdf' | relative_url }}">Download full CV (PDF)</a></p>

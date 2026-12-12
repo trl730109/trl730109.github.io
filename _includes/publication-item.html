@@ -1,40 +1,21 @@
-{% comment %}
-  Renders one publication entry given a `pub` parameter.
-  Pass show_teaser=false for a text-only entry.
-  Front-matter fields recognized on a publication file:
-    title, authors (markdown — bold your own name with **…**), venue, year,
-    status, note, teaser (path under /images/pubs/…), teaser_alt,
-    links (list of {label, url})
-{% endcomment %}
+{% assign pub = include.pub %}
 {% assign primary = pub.links | first %}
-<li class="pub-item{% if include.show_teaser == false %} pub-item--text{% endif %}">
+<li class="pub-item{% if include.show_teaser == false %} pub-item--text{% endif %}" data-topic="{{ pub.topic | slugify }}">
   {% unless include.show_teaser == false %}
-  <div class="pub-thumb{% unless pub.teaser %} pub-thumb--empty{% endunless %}">
     {% if pub.teaser %}
-      {% if primary %}<a href="{{ primary.url }}" aria-label="{{ pub.title }}">{% endif %}
-        <img src="{{ pub.teaser | relative_url }}" alt="{{ pub.teaser_alt | default: pub.title }}" loading="lazy">
-      {% if primary %}</a>{% endif %}
-    {% else %}
-      <span class="pub-thumb-fallback">{{ pub.venue }}</span>
+      <a class="pub-thumb" href="{{ pub.teaser | relative_url }}" aria-label="View full figure for {{ pub.title | escape }}">
+        <img src="{{ pub.teaser | relative_url }}" alt="{{ pub.teaser_alt | default: pub.title | escape }}" loading="lazy">
+      </a>
     {% endif %}
-  </div>
   {% endunless %}
-
   <div class="pub-content">
-    <div class="pub-eyebrow">
-      <span class="pub-venue">{{ pub.venue }}</span>{% if pub.year %} · <span class="pub-year">{{ pub.year }}</span>{% endif %}{% if pub.status %} · <span class="pub-status pub-status--{{ pub.status | downcase | replace: ' ', '-' }}">{{ pub.status }}</span>{% endif %}
+    <h3 class="pub-title">{% if primary %}<a href="{{ primary.url | escape }}">{{ pub.title | escape }}</a>{% else %}{{ pub.title | escape }}{% endif %}</h3>
+    <div class="pub-authors">{{ pub.authors | markdownify }}</div>
+    {% if pub.note and include.show_note != false %}<div class="pub-note">{{ pub.note }}</div>{% endif %}
+    <div class="pub-links">
+      {% for link in pub.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      {% if pub.venue contains 'Workshop' %}<span>Workshop</span>{% elsif pub.venue contains 'Poster' %}<span>Poster</span>{% elsif primary == nil %}<span>{{ pub.venue | escape }}</span>{% endif %}
+      {% if pub.status and pub.status != 'Accepted' and pub.status != 'Published' %}<span>{{ pub.status | escape }}</span>{% endif %}
     </div>
-
-    <div class="pub-title">{% if primary %}<a href="{{ primary.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
-
-    <div class="pub-authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</div>
-
-    {% if pub.note %}{% unless include.show_note == false %}<div class="pub-note">{{ pub.note }}</div>{% endunless %}{% endif %}
-
-    {% if pub.links and pub.links.size > 0 %}
-      <div class="pub-links">
-        {% for link in pub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-      </div>
-    {% endif %}
   </div>
 </li>

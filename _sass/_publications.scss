@@ -1,168 +1,60 @@
-// ──── Publication list (teaser thumbnail + content) ─────────────────────────
-.pub-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+@use "tokens" as *;
 
+.legend { font-size: 14px; color: $c-fg-muted; span { margin-left: 12px; } }
+.filters {
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 4px;
+  flex-wrap: wrap;
+  small { margin-left: 4px; font-size: 11px; }
+}
 .pub-item {
   display: grid;
-  grid-template-columns: 250px 1fr;
-  column-gap: 20px;
+  grid-template-columns: 24% 1fr;
+  gap: 22px;
   align-items: start;
-  padding: 0.8em 0;
-  margin: 0;
-  + .pub-item { border-top: 1px dashed $c-rule; }
+  padding: 21px 0;
+  border-bottom: 1px solid $c-rule;
 }
-
-.pub-item--text { display: block; }
-
-// Teaser card — fixed footprint so every row aligns into a tidy gallery.
+.pub-item--text, .pub-item:not(:has(.pub-thumb)) { display: block; }
 .pub-thumb {
-  width: 250px;
-  min-width: 0;
-  box-sizing: border-box;
-  border: 1px solid $c-rule;
-  border-radius: 3px;
-  background: #fff;
   padding: 5px;
-  overflow: hidden;
-  a { display: block; }
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
+  background: white;
+  border: 1px solid $c-rule;
+  border-radius: 12px;
+  &:hover { border-color: $c-link; }
+  img { width: 100%; aspect-ratio: 1.58; object-fit: contain; }
 }
-.pub-thumb--empty {
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: repeating-linear-gradient(
-    -45deg, transparent, transparent 6px, rgba(0,0,0,0.025) 6px, rgba(0,0,0,0.025) 7px
-  );
-}
-.pub-thumb-fallback {
-  font-family: $font-mono;
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  color: $c-fg-muted;
-  text-align: center;
-  padding: 0 8px;
-}
-
-.pub-content { min-width: 0; }
-
-.pub-eyebrow {
-  font-family: $font-mono;
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  color: $c-fg-muted;
-  line-height: 1.4;
-  margin-bottom: 0.28em;
-}
-.pub-venue { color: $c-fg; font-weight: 600; }
-
-.pub-status {
-  font-variant: small-caps;
-  letter-spacing: 0.04em;
-}
-.pub-status--under-review,
-.pub-status--in-submission,
-.pub-status--preprint,
-.pub-status--in-preparation {
-  color: $c-accent;
-}
-.pub-status--published,
-.pub-status--accepted,
-.pub-status--to-appear {
-  color: #2a6a2a;
-}
-
 .pub-title {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.28;
-  margin-bottom: 0.16em;
-  a {
-    color: $c-fg;
-    text-decoration-color: rgba(0,0,0,0.18);
-  }
-  a:hover, a:focus {
-    color: $c-link;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
+  font-size: 18px;
+  line-height: 1.33;
+  letter-spacing: -.015em;
+  a { text-decoration: none; color: inherit; }
+  a:hover { color: $c-link; }
 }
-
 .pub-authors {
-  font-size: 14.25px;
-  line-height: 1.42;
-  color: $c-fg;
-  strong { font-weight: 600; }
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  strong { font-weight: 680; }
 }
-
-.pub-note {
-  font-size: 12.5px;
-  color: $c-fg-muted;
-  margin-top: 0.3em;
-  font-style: italic;
-}
-
-// Link chips — [ arxiv ] [ code ] …
-.pub-links {
-  margin-top: 0.45em;
+.pub-links, .pub-note {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
-  a {
-    font-family: $font-mono;
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
-    color: $c-link;
-    border: 1px solid $c-rule;
-    border-radius: 3px;
-    padding: 1px 8px;
-    line-height: 1.7;
-  }
-  a:hover, a:focus {
-    border-color: $c-link;
-    background: rgba(12, 58, 138, 0.05);
-    text-decoration: none;
-  }
-}
-
-.pub-more {
-  margin-top: 1.15em;
-  font-size: 14px;
-  a { color: $c-link; }
-}
-
-// Publications full-list page — research topic headings
-.pub-topic-group + .pub-topic-group {
-  margin-top: 1.5em;
-}
-.pub-topic-heading {
-  margin-top: 1.35em;
-  margin-bottom: 0.2em;
-}
-
-.pub-scholar-link {
-  margin-top: 1.8em;
+  gap: 3px 12px;
+  margin-top: 6px;
   font-size: 14px;
   color: $c-fg-muted;
+  a { font-weight: 520; }
 }
-
-// Stack on narrow screens
-@media (max-width: 560px) {
-  .pub-item {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.75em;
-    padding: 1em 0;
-  }
-  .pub-thumb {
-    width: 100%;
-  }
+.pub-topic-group { margin-top: 34px; }
+.pub-topic-heading { font-size: 24px; }
+.pub-scholar-link { margin-top: 24px; }
+@media (max-width: 540px) {
+  .filters { display: grid; width: 100%; grid-template-columns: 1fr 1fr; border-radius: 22px; }
+  .filters button { padding: 8px 3px; }
+  .pub-item { display: block; }
+  .pub-thumb { display: block; margin: 0 auto 14px; max-width: 340px; }
+  .pub-thumb img { aspect-ratio: auto; max-height: 200px; }
 }

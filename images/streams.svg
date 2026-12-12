@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500">
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-opacity="0"/>
+      <stop offset=".45" stop-opacity=".8"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <g id="fan" fill="none" stroke="url(#fade)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 6">
+      <path d="M25 0C-20 185 289 209 165 480"/>
+      <path d="M31 0C-4 175 284 224 146 480"/>
+      <path d="M37 0C12 165 279 239 127 480"/>
+      <path d="M43 0C28 155 274 254 108 480"/>
+      <path d="M49 0C44 145 269 269 89 480"/>
+      <path d="M55 0C60 135 264 284 70 480"/>
+      <path d="M61 0C76 125 259 299 51 480"/>
+    </g>
+  </defs>
+  <use href="#fan"/>
+  <use href="#fan" x="25" y="-12" opacity=".65"/>
+  <use href="#fan" x="50" y="-24" opacity=".4"/>
+  <g opacity=".7">
+    <circle cx="95" cy="151" r="3"/><circle cx="201" cy="311" r="2.8"/>
+    <circle cx="258" cy="186" r="1.7"/><circle cx="154" cy="42" r="1.5"/>
+    <circle cx="85" cy="334" r="1.5"/><circle cx="245" cy="472" r="1.5"/>
+  </g>
+</svg>

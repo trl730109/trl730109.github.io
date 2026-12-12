@@ -1,43 +1,16 @@
-// ──── Dark mode (follows OS) ────────────────────────────────────────────────
-@media (prefers-color-scheme: dark) {
-  body {
-    background: $d-bg;
-    color: $d-fg;
-  }
-  h1, h2, h3, strong { color: $d-fg; }
-  h2 { color: $d-fg-muted; border-top-color: $d-rule; }
-  a { color: $d-link; }
-  hr, blockquote, .pub-item + .pub-item,
-  .cv-entry, .teach-item, .site-footer { border-color: $d-rule; }
-  code, pre { background: rgba(255,255,255,0.06); }
-  .home-name-zh, .home-role, .home-links,
-  .news-date, .pub-eyebrow, .pub-note, .pub-thumb-fallback,
-  .page-subtitle, .cv-date, .cv-body .cv-meta,
-  .teach-meta, .pub-year-heading, .pub-more a,
-  .site-footer, .footer-nav a, .footer-meta { color: $d-fg-muted; }
-
-  .pub-venue { color: $d-fg; }
-
-  // Teaser cards stay light (paper figures are on white); just retint the frame.
-  .pub-thumb { border-color: $d-rule; }
-  .pub-thumb--empty {
-    background: repeating-linear-gradient(
-      -45deg, transparent, transparent 6px, rgba(255,255,255,0.04) 6px, rgba(255,255,255,0.04) 7px
-    );
-  }
-  .pub-links a { color: $d-link; border-color: $d-rule; }
-  .pub-links a:hover, .pub-links a:focus {
-    border-color: $d-link;
-    background: rgba(155, 180, 255, 0.08);
-  }
-
-  .pub-status--under-review,
-  .pub-status--in-submission,
-  .pub-status--preprint,
-  .pub-status--in-preparation { color: $d-accent; }
-  .pub-status--published,
-  .pub-status--accepted,
-  .pub-status--to-appear { color: #88c488; }
-
-  ::selection { background: rgba(155, 180, 255, 0.25); }
+@mixin night {
+  color-scheme: dark;
+  --paper: #10161f;
+  --ink: #f2f6fa;
+  --body: #c4cedb;
+  --muted: #a0b1c6;
+  --link: #91caff;
+  --rule: #2e3b4d;
+  --glass: rgba(23,32,45,.86);
+  --selected: #2f435a;
+  --wave: #477da3;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { @include night; }
+}
+:root[data-theme="dark"] { @include night; }

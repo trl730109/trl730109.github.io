@@ -2,12 +2,12 @@
 # Front matter is required for Jekyll to process this file as SCSS.
 ---
 
-@import "tokens";
-@import "reset";
-@import "base";
-@import "header";
-@import "home";
-@import "publications";
-@import "pages";
-@import "footer";
-@import "dark";
+@use "tokens";
+@use "reset";
+@use "base";
+@use "header";
+@use "home";
+@use "publications";
+@use "pages";
+@use "footer";
+@use "dark";

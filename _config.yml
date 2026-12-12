@@ -1,6 +1,6 @@
 title:            "Zichen Tang"
-tagline:          "Second-year PhD, HKUST CSE"
-description:      "Personal homepage of Zichen Tang, second-year PhD student in Computer Science and Engineering at HKUST, working on data-centric approaches to large language models."
+tagline:          "HKUST CSE | Agent Memory & LLM Training"
+description:      "Zichen Tang (汤子宸) is a PhD student at HKUST and a Tencent research intern working on agent memory, data-centric LLM training, safety and distributed learning."
 url:              "https://trl730109.github.io"
 baseurl:          ""
 repository:       "trl730109/trl730109.github.io"
@@ -9,6 +9,7 @@ lang:             "en"
 
 author:
   name:           "Zichen Tang"
+  name_zh:        "汤子宸"
   role:           "Second-year PhD, Computer Science and Engineering"
   affiliation:    "Hong Kong University of Science and Technology"
   affiliation_short: "HKUST"
@@ -18,9 +19,13 @@ author:
   googlescholar:  "https://scholar.google.com/citations?user=i4BgXlsAAAAJ&hl=en"
   cv_pdf:         "/files/CV_TANG_Zichen.pdf"
   research_interests:
-    - "Federated / Distributed Training"
-    - "Data-centric LLM Training"
-    - "LLM Safety"
+    - "Agent memory"
+    - "Data-centric LLM training"
+    - "LLM safety"
+    - "Distributed and federated learning"
+
+# Optional Search Console HTML tag verification value (content only).
+# google_site_verification: "..."
 
 collections:
   publications:

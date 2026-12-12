@@ -1,33 +1,28 @@
-// ──── Design tokens ────────────────────────────────────────────────────────
-// Type
-$font-serif:    Charter, "Source Serif 4", "Source Serif Pro", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, "Liberation Serif", serif;
-$font-mono:     ui-monospace, "SF Mono", Menlo, "JetBrains Mono", Consolas, "Liberation Mono", monospace;
-$font-sans:     -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/outfit-latin.woff2') format('woff2');
+}
 
-$fs-base:       16px;
-$lh-base:       1.52;
-$fs-small:      14px;
-$fs-h1:         26px;
-$fs-h2:         16.5px;
-$fs-h3:         15.5px;
+$font-sans: Outfit, 'Helvetica Neue', Arial, sans-serif;
+$font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+$c-fg: var(--ink);
+$c-fg-muted: var(--muted);
+$c-link: var(--link);
+$c-rule: var(--rule);
 
-// Layout
-$content-w:     900px;
-$gutter:        24px;
-
-// Light palette
-$c-bg:          #fdfdfc;
-$c-fg:          #1a1a1a;
-$c-fg-muted:    #6a6a68;
-$c-rule:        #d9d6cf;
-$c-link:        #0c3a8a;
-$c-link-hover:  #0c3a8a;
-$c-accent:      #8a3a00;  // for status pills like "Under Review"
-
-// Dark palette
-$d-bg:          #111110;
-$d-fg:          #e8e6e1;
-$d-fg-muted:    #9a958d;
-$d-rule:        #2a2826;
-$d-link:        #9bb4ff;
-$d-accent:      #f0a86a;
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #151d29;
+  --body: #414b58;
+  --muted: #596779;
+  --link: #095b9d;
+  --rule: #dfe6ed;
+  --glass: rgba(255,255,255,.84);
+  --selected: #e6eff7;
+  --wave: #76b5dd;
+  --gutter: clamp(19px, 4vw, 34px);
+}

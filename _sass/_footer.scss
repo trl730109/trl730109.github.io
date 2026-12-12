@@ -1,12 +1,8 @@
-// ──── Footer ────────────────────────────────────────────────────────────────
+@use "tokens" as *;
+
 .site-footer {
-  max-width: $content-w;
-  margin: 0 auto;
-  padding: 28px $gutter 38px;
+  padding: 22px 0 36px;
   border-top: 1px solid $c-rule;
-  font-size: 12.75px;
+  font-size: 14px;
   color: $c-fg-muted;
-  font-family: $font-mono;
-  letter-spacing: 0.02em;
 }
-.footer-meta { margin: 0; }
