@@ -1,12 +1,12 @@
 # Dates are YYYY-MM. Keep newest first. Markdown is supported.
 - date: "2026-12"
-  content: "🎉 [KnowContext](/publications/#paper7) and [Private Shorthand](/publications/#paper10) accepted at **ICLR 2027**."
+  content: "🎉 **Two papers**: [KnowContext](/publications/#paper7) and [Private Shorthand](/publications/#paper10) accepted at **ICLR 2027**."
 
 - date: "2026-10"
   content: "🎉 [Anchoring the Bridge Across Hops](https://openreview.net/forum?id=dPo7MFIbmu) accepted at **CL4FMAgents @ NeurIPS 2026**."
 
 - date: "2026-09"
-  content: "🎉 [BiasTrojan](https://openreview.net/forum?id=k8KvasBchQ) and [*Is Your LLM-as-a-Recommender Agent Trustable?*](https://openreview.net/forum?id=7MpLcC0zEL) accepted at **NeurIPS 2026** as posters."
+  content: "🎉 **Two papers**: [BiasTrojan](https://openreview.net/forum?id=k8KvasBchQ) and [*Is Your LLM-as-a-Recommender Agent Trustable?*](https://openreview.net/forum?id=7MpLcC0zEL) accepted at **NeurIPS 2026** as posters."
 
 - date: "2026-07"
   content: "Internship at **Tencent** working on agent memory."
