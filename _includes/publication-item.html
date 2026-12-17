@@ -1,6 +1,6 @@
 {% assign pub = include.pub %}
 {% assign primary = pub.links | first %}
-<li class="pub-item{% if include.show_teaser == false %} pub-item--text{% endif %}" data-topic="{{ pub.topic | slugify }}">
+<li id="{{ pub.slug | escape }}" class="pub-item{% if include.show_teaser == false %} pub-item--text{% endif %}" data-topic="{{ pub.topic | slugify }}">
   {% unless include.show_teaser == false %}
     {% if pub.teaser %}
       <a class="pub-thumb" href="{{ pub.teaser | relative_url }}" aria-label="View full figure for {{ pub.title | escape }}">
@@ -15,6 +15,7 @@
     <div class="pub-links">
       {% for link in pub.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}
       {% if pub.venue contains 'Workshop' %}<span>Workshop</span>{% elsif pub.venue contains 'Poster' %}<span>Poster</span>{% elsif primary == nil %}<span>{{ pub.venue | escape }}</span>{% endif %}
+      {% for link in pub.earlier_links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}
       {% if pub.status and pub.status != 'Accepted' and pub.status != 'Published' %}<span>{{ pub.status | escape }}</span>{% endif %}
     </div>
   </div>

@@ -47,7 +47,7 @@ layout: default
       <button data-filter="all" aria-pressed="true">All <small>{{ selected.size }}</small></button>
       {% assign topics = selected | group_by: "topic" %}
       {% for topic in topics %}
-        <button data-filter="{{ topic.name | slugify }}" aria-pressed="false">{{ topic.name | replace: "Data-centric LLM Training", "LLM training" | replace: "Trustworthy LLM & Safety", "LLM safety" | replace: "Distributed / Federated ML Systems", "ML systems" | escape }} <small>{{ topic.size }}</small></button>
+        <button data-filter="{{ topic.name | slugify }}" aria-pressed="false">{{ topic.name | replace: "Data-centric LLM Training", "LLM training" | replace: "Trustworthy LLM & Safety", "LLM safety" | replace: "Distributed / Federated ML Systems", "ML systems" | replace: "Agent and Agent Memory", "Agent memory" | escape }} <small>{{ topic.size }}</small></button>
       {% endfor %}
     </div>
     <ol class="pub-list">
