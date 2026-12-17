@@ -6,5 +6,7 @@ year: 2027
 topic: "Agent and Agent Memory"
 venue: "ICLR 2027"
 status: "Accepted"
+teaser: "/images/pubs/pactbench.png"
+teaser_alt: "How private shorthand develops, how PactBench evaluates it, where agents fail, and how Pact-Mem stores and retrieves shared meanings"
 selected: true
 ---

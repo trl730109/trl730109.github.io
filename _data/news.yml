@@ -1,6 +1,6 @@
 # Dates are YYYY-MM. Keep newest first. Markdown is supported.
 - date: "2026-12"
-  content: "🎉 **Two papers**: [KnowContext](/publications/#paper7) and [Private Shorthand](/publications/#paper10) accepted at **ICLR 2027**."
+  content: "🎉 **Two papers**: [KnowContext](/publications/#paper7) and [PactBench](/publications/#paper10) accepted at **ICLR 2027**."
 
 - date: "2026-10"
   content: "🎉 [Anchoring the Bridge Across Hops](https://openreview.net/forum?id=dPo7MFIbmu) accepted at **CL4FMAgents @ NeurIPS 2026**."
